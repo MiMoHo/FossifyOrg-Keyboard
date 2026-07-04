@@ -383,11 +383,10 @@ class SimpleKeyboardIME : InputMethodService(), OnKeyboardActionListener, Shared
                             } else 0
                             if (lastIndexEmpty >= 0) {
                                 val word = fullText.subSequence(lastIndexEmpty, fullText.length).trim().toString()
-                                val wordChars = word.toCharArray()
-                                val predictWord = StringBuilder()
-                                for (char in wordChars.size - 1 downTo 0) {
-                                    predictWord.append(wordChars[char])
-                                    val shouldChangeText = predictWord.reverse().toString()
+                                // Match the longest suffix first so combining rules (e.g. "aw" -> "ă")
+                                // take precedence over single-key rules (e.g. "w" -> "ư").
+                                for (start in word.indices) {
+                                    val shouldChangeText = word.substring(start)
                                     if (cachedVNTelexData.containsKey(shouldChangeText)) {
                                         inputConnection.setComposingRegion(fullText.length - shouldChangeText.length, fullText.length)
                                         inputConnection.setComposingText(cachedVNTelexData[shouldChangeText], fullText.length)

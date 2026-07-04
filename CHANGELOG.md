@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Fixed
 - Fixed the letter ё being untypeable on the Russian keyboard; long-press the е key to type it ([#405])
+- Fixed Vietnamese (Telex): typing a modifier after a vowel (e.g. aw, ow, uw and their coda/tone forms) now composes ă/ơ/ư correctly instead of inserting a standalone ư ([#138])
 
 ## [1.9.1] - 2026-02-02
 ### Changed
@@ -156,6 +157,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#133]: https://github.com/FossifyOrg/Keyboard/issues/133
 [#134]: https://github.com/FossifyOrg/Keyboard/issues/134
 [#136]: https://github.com/FossifyOrg/Keyboard/issues/136
+[#138]: https://github.com/FossifyOrg/Keyboard/issues/138
 [#157]: https://github.com/FossifyOrg/Keyboard/issues/157
 [#202]: https://github.com/FossifyOrg/Keyboard/issues/202
 [#206]: https://github.com/FossifyOrg/Keyboard/issues/206
