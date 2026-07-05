@@ -657,7 +657,11 @@ class SimpleKeyboardIME : InputMethodService(), OnKeyboardActionListener, Shared
             WindowCompat.enableEdgeToEdge(this)
             ViewCompat.setOnApplyWindowInsetsListener(binding.keyboardHolder) { view, insets ->
                 val system = insets.getInsetsIgnoringVisibility(Type.systemBars())
-                binding.keyboardHolder.updatePadding(bottom = system.bottom)
+                binding.keyboardHolder.updatePadding(
+                    left = system.left,
+                    right = system.right,
+                    bottom = system.bottom,
+                )
                 insets
             }
         }
